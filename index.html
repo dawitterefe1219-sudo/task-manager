@@ -7,393 +7,420 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- A. Header and Navigation -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#dashboard">TaskFlow</a>
+  <!-- Pure-CSS Dark Mode Toggle State -->
+  <input
+    type="checkbox"
+    id="dark-mode-toggle"
+    class="theme-toggle-input"
+    aria-label="Toggle dark mode"
+  />
 
-      <div class="header-right">
-        <nav aria-label="Primary Navigation">
-          <ul class="nav-list">
-            <li><a class="nav-link" href="#dashboard">Dashboard</a></li>
-            <li><a class="nav-link" href="#tasks">My Tasks</a></li>
-            <li><a class="nav-link" href="#categories">Categories</a></li>
-            <li><a class="nav-link" href="#about">About</a></li>
-          </ul>
-        </nav>
+  <div class="app-shell">
+    <!-- A. Header and Navigation (Sticky + Flexbox) -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#dashboard">TaskFlow</a>
 
-        <div class="user-profile" aria-label="User Profile">
-          <span>Dawit Terefe</span>
-          <span>•</span>
-          <span>CSE &amp; ECE</span>
+        <div class="header-right">
+          <nav aria-label="Primary Navigation">
+            <ul class="nav-list">
+              <li><a class="nav-link" href="#dashboard">Dashboard</a></li>
+              <li><a class="nav-link" href="#tasks">My Tasks</a></li>
+              <li><a class="nav-link" href="#categories">Categories</a></li>
+              <li><a class="nav-link" href="#about">About</a></li>
+            </ul>
+          </nav>
+
+          <label for="dark-mode-toggle" class="theme-toggle-label">
+            <span class="theme-toggle-text">Theme</span>
+          </label>
+
+          <div class="user-profile" aria-label="User Profile">
+            <span>Dawit Terefe</span>
+            <span>&bull;</span>
+            <span>CSE &amp; ECE</span>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <!-- B. Dashboard Overview -->
-    <section id="dashboard" class="section" aria-labelledby="dashboard-heading">
-      <div class="container">
-        <h1 id="dashboard-heading" class="section-title">Personal Task Manager</h1>
+    <main class="page-grid">
+      <!-- B. Dashboard Overview -->
+      <section id="dashboard" class="section area-dashboard" aria-labelledby="dashboard-heading">
+        <div class="container">
+          <h1 id="dashboard-heading" class="section-title">Personal Task Manager</h1>
 
-        <div class="stats-grid">
-          <article class="stat-card">
-            <span class="stat-value">15</span>
-            <span class="stat-label">Total Tasks</span>
-          </article>
+          <div class="stats-grid">
+            <article class="stat-card stat-card--total">
+              <span class="stat-value">15</span>
+              <span class="stat-label">Total Tasks</span>
+            </article>
 
-          <article class="stat-card">
-            <span class="stat-value">7</span>
-            <span class="stat-label">Completed Tasks</span>
-          </article>
+            <article class="stat-card stat-card--completed">
+              <span class="stat-value">7</span>
+              <span class="stat-label">Completed Tasks</span>
+            </article>
 
-          <article class="stat-card">
-            <span class="stat-value">5</span>
-            <span class="stat-label">Pending Tasks</span>
-          </article>
+            <article class="stat-card stat-card--pending">
+              <span class="stat-value">5</span>
+              <span class="stat-label">Pending Tasks</span>
+            </article>
 
-          <article class="stat-card">
-            <span class="stat-value">3</span>
-            <span class="stat-label">Overdue Tasks</span>
-          </article>
+            <article class="stat-card stat-card--overdue">
+              <span class="stat-value">3</span>
+              <span class="stat-label">Overdue Tasks</span>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- F. Task Search and Filtering -->
-    <section id="search-filter" class="section" aria-labelledby="filter-heading">
-      <div class="container">
-        <h2 id="filter-heading" class="section-title">Search and Filter Tasks</h2>
+      <!-- F. Task Search and Filtering -->
+      <section id="search-filter" class="section area-filter" aria-labelledby="filter-heading">
+        <div class="container">
+          <h2 id="filter-heading" class="section-title">Search and Filter Tasks</h2>
 
-        <form class="filter-bar" action="#" method="get">
-          <div class="filter-group">
-            <label for="search-task-name">Search by Task Name</label>
-            <input
-              type="search"
-              id="search-task-name"
-              name="search"
-              placeholder="e.g., DLD problem set, gym workout..."
-            />
-          </div>
+          <form class="filter-bar" action="#" method="get">
+            <div class="filter-group filter-group--search">
+              <label for="search-task-name">Search by Task Name</label>
+              <input
+                type="search"
+                id="search-task-name"
+                name="search"
+                placeholder="e.g., DLD problem set, gym workout..."
+              />
+            </div>
 
-          <div class="filter-group">
-            <label for="filter-category">Category</label>
-            <select id="filter-category" name="category">
-              <option value="all">All Categories</option>
-              <option value="personal">Personal</option>
-              <option value="education">Education</option>
-              <option value="work">Work</option>
-              <option value="health">Health</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
+            <div class="filter-group">
+              <label for="filter-category">Category</label>
+              <select id="filter-category" name="category">
+                <option value="all">All Categories</option>
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="work">Work</option>
+                <option value="health">Health</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
 
-          <div class="filter-group">
-            <label for="filter-status">Status</label>
-            <select id="filter-status" name="status">
-              <option value="all">All Statuses</option>
-              <option value="pending">Pending</option>
-              <option value="in-progress">In Progress</option>
-              <option value="completed">Completed</option>
-            </select>
-          </div>
+            <div class="filter-group">
+              <label for="filter-status">Status</label>
+              <select id="filter-status" name="status">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
 
-          <div class="filter-group">
-            <button type="submit" class="btn btn-primary">Filter Tasks</button>
-          </div>
-        </form>
-      </div>
-    </section>
+            <div class="filter-group filter-group--action">
+              <button type="submit" class="btn btn-primary">Filter Tasks</button>
+            </div>
+          </form>
+        </div>
+      </section>
 
-    <!-- C & D. Task Creation Form and Task List Workspace -->
-    <section id="tasks" class="section" aria-labelledby="tasks-heading">
-      <div class="container">
-        <h2 id="tasks-heading" class="section-title">Task Workspace</h2>
+      <!-- C & D. Task Creation Form and Task List Workspace -->
+      <section id="tasks" class="section area-tasks" aria-labelledby="tasks-heading">
+        <div class="container">
+          <h2 id="tasks-heading" class="section-title">Task Workspace</h2>
 
-        <div class="workspace-layout">
-          <!-- C. Task Creation Form -->
-          <div class="task-form-card">
-            <h3>Create New Task</h3>
+          <div class="workspace-layout">
+            <!-- C. Task Creation Form -->
+            <div class="task-form-card">
+              <h3>Create New Task</h3>
 
-            <form action="#" method="post">
-              <fieldset class="form-fieldset">
-                <legend>Task Details</legend>
-
-                <div class="form-group">
-                  <label for="task-title">Task Title</label>
-                  <input
-                    type="text"
-                    id="task-title"
-                    name="taskTitle"
-                    placeholder="Enter task title"
-                    required
-                  />
-                </div>
-
-                <div class="form-group">
-                  <label for="task-description">Description</label>
-                  <textarea
-                    id="task-description"
-                    name="taskDescription"
-                    placeholder="Add brief details or notes..."
-                  ></textarea>
-                </div>
-
-                <div class="form-group">
-                  <label for="task-due-date">Due Date</label>
-                  <input
-                    type="date"
-                    id="task-due-date"
-                    name="dueDate"
-                  />
-                </div>
-              </fieldset>
-
-              <fieldset class="form-fieldset">
-                <legend>Classification &amp; Schedule</legend>
-
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="task-priority">Priority</label>
-                    <select id="task-priority" name="priority">
-                      <option value="low">Low</option>
-                      <option value="medium" selected>Medium</option>
-                      <option value="high">High</option>
-                    </select>
-                  </div>
+              <form action="#" method="post" class="task-form">
+                <fieldset class="form-fieldset">
+                  <legend>Task Details</legend>
 
                   <div class="form-group">
-                    <label for="task-category">Category</label>
-                    <select id="task-category" name="category">
-                      <option value="personal">Personal</option>
-                      <option value="education" selected>Education</option>
-                      <option value="work">Work</option>
-                      <option value="health">Health</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label for="task-status">Status</label>
-                  <select id="task-status" name="status">
-                    <option value="pending" selected>Pending</option>
-                    <option value="in-progress">In Progress</option>
-                    <option value="completed">Completed</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="task-reminder">
+                    <label for="task-title">Task Title</label>
                     <input
-                      type="checkbox"
-                      id="task-reminder"
-                      name="reminder"
-                      value="enabled"
+                      type="text"
+                      id="task-title"
+                      name="taskTitle"
+                      placeholder="Enter task title"
+                      required
                     />
-                    Set Task Reminder
-                  </label>
-                </div>
-              </fieldset>
+                  </div>
 
-              <button type="submit" class="btn btn-primary">Add Task</button>
-            </form>
-          </div>
+                  <div class="form-group">
+                    <label for="task-description">Description</label>
+                    <textarea
+                      id="task-description"
+                      name="taskDescription"
+                      placeholder="Add brief details or notes..."
+                    ></textarea>
+                  </div>
 
-          <!-- D. Task List (5 Sample Tasks) -->
-          <div>
-            <h3>My Tasks</h3>
+                  <div class="form-group">
+                    <label for="task-due-date">Due Date</label>
+                    <input
+                      type="date"
+                      id="task-due-date"
+                      name="dueDate"
+                    />
+                  </div>
+                </fieldset>
 
-            <div class="tasks-grid">
-              <article class="task-card">
-                <div>
-                  <div class="task-header">
-                    <h4 class="task-title">Digital Logic Design Truth Table Practice</h4>
-                    <div class="task-badges">
-                      <span class="badge priority--high">High</span>
-                      <span class="badge status--in-progress">In Progress</span>
+                <fieldset class="form-fieldset">
+                  <legend>Classification &amp; Schedule</legend>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="task-priority">Priority</label>
+                      <select id="task-priority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                      </select>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="task-category">Category</label>
+                      <select id="task-category" name="category">
+                        <option value="personal">Personal</option>
+                        <option value="education" selected>Education</option>
+                        <option value="work">Work</option>
+                        <option value="health">Health</option>
+                        <option value="other">Other</option>
+                      </select>
                     </div>
                   </div>
-                  <p>Simplify Boolean expressions with Karnaugh maps before the lab session.</p>
-                </div>
-                <div class="task-meta">
-                  <span>Category: Education</span>
-                  <span>Due: 2026-12-16</span>
-                </div>
-                <div class="task-actions">
-                  <label for="complete-task-1">
-                    <input type="checkbox" id="complete-task-1" name="completedTask1" />
-                    Done
-                  </label>
-                  <button type="button" class="btn btn-edit">Edit</button>
-                  <button type="button" class="btn btn-delete">Delete</button>
-                </div>
-              </article>
 
-              <article class="task-card">
-                <div>
-                  <div class="task-header">
-                    <h4 class="task-title">Push/Pull Hypertrophy Session &amp; Meal Prep</h4>
-                    <div class="task-badges">
-                      <span class="badge priority--medium">Medium</span>
-                      <span class="badge status--todo">Pending</span>
+                  <div class="form-group">
+                    <label for="task-status">Status</label>
+                    <select id="task-status" name="status">
+                      <option value="pending" selected>Pending</option>
+                      <option value="in-progress">In Progress</option>
+                      <option value="completed">Completed</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group form-group--checkbox">
+                    <label class="checkbox-label" for="task-reminder">
+                      <input
+                        type="checkbox"
+                        id="task-reminder"
+                        name="reminder"
+                        value="enabled"
+                      />
+                      <span>Set Task Reminder</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-primary btn-full">Add Task</button>
+              </form>
+            </div>
+
+            <!-- D. Task List (6 Sample Tasks covering Low/Med/High, Pending/In-Progress/Completed/Overdue) -->
+            <div class="task-list-panel">
+              <h3>My Tasks</h3>
+
+              <div class="tasks-grid">
+                <article class="task-card">
+                  <div class="task-body">
+                    <div class="task-header">
+                      <h4 class="task-title">Digital Logic Design Truth Table Practice</h4>
+                      <div class="task-badges">
+                        <span class="badge priority--high">High</span>
+                        <span class="badge status--in-progress">In Progress</span>
+                      </div>
+                    </div>
+                    <p class="task-desc">Simplify Boolean expressions with Karnaugh maps before the lab session.</p>
+                  </div>
+                  <div class="task-meta">
+                    <span>Category: Education</span>
+                    <span>Due: 2026-12-16</span>
+                  </div>
+                  <div class="task-actions">
+                    <label class="done-toggle" for="complete-task-1">
+                      <input type="checkbox" id="complete-task-1" name="completedTask1" />
+                      <span>Done</span>
+                    </label>
+                    <div class="task-buttons">
+                      <button type="button" class="btn btn-edit">Edit</button>
+                      <button type="button" class="btn btn-delete">Delete</button>
                     </div>
                   </div>
-                  <p>Complete scheduled training session and prep post-workout meals.</p>
-                </div>
-                <div class="task-meta">
-                  <span>Category: Health</span>
-                  <span>Due: 2026-12-15</span>
-                </div>
-                <div class="task-actions">
-                  <label for="complete-task-2">
-                    <input type="checkbox" id="complete-task-2" name="completedTask2" />
-                    Done
-                  </label>
-                  <button type="button" class="btn btn-edit">Edit</button>
-                  <button type="button" class="btn btn-delete">Delete</button>
-                </div>
-              </article>
+                </article>
 
-              <article class="task-card">
-                <div>
-                  <div class="task-header">
-                    <h4 class="task-title">Review Software Requirements Specification Draft</h4>
-                    <div class="task-badges">
-                      <span class="badge priority--high">High</span>
-                      <span class="badge status--todo">Pending</span>
+                <article class="task-card">
+                  <div class="task-body">
+                    <div class="task-header">
+                      <h4 class="task-title">Push/Pull Hypertrophy Session &amp; Meal Prep</h4>
+                      <div class="task-badges">
+                        <span class="badge priority--medium">Medium</span>
+                        <span class="badge status--todo">Pending</span>
+                      </div>
+                    </div>
+                    <p class="task-desc">Complete scheduled training session and prep post-workout meals.</p>
+                  </div>
+                  <div class="task-meta">
+                    <span>Category: Health</span>
+                    <span>Due: 2026-12-15</span>
+                  </div>
+                  <div class="task-actions">
+                    <label class="done-toggle" for="complete-task-2">
+                      <input type="checkbox" id="complete-task-2" name="completedTask2" />
+                      <span>Done</span>
+                    </label>
+                    <div class="task-buttons">
+                      <button type="button" class="btn btn-edit">Edit</button>
+                      <button type="button" class="btn btn-delete">Delete</button>
                     </div>
                   </div>
-                  <p>Check functional requirements, user stories, and edge cases.</p>
-                </div>
-                <div class="task-meta">
-                  <span>Category: Work</span>
-                  <span>Due: 2026-12-18</span>
-                </div>
-                <div class="task-actions">
-                  <label for="complete-task-3">
-                    <input type="checkbox" id="complete-task-3" name="completedTask3" />
-                    Done
-                  </label>
-                  <button type="button" class="btn btn-edit">Edit</button>
-                  <button type="button" class="btn btn-delete">Delete</button>
-                </div>
-              </article>
+                </article>
 
-              <article class="task-card task-card--completed">
-                <div>
-                  <div class="task-header">
-                    <h4 class="task-title">Push Session 1 &amp; Session 2 HTML/CSS to GitHub</h4>
-                    <div class="task-badges">
-                      <span class="badge priority--medium">Medium</span>
-                      <span class="badge status--completed">Completed</span>
+                <article class="task-card task-card--overdue">
+                  <div class="task-body">
+                    <div class="task-header">
+                      <h4 class="task-title">Review Software Requirements Specification Draft</h4>
+                      <div class="task-badges">
+                        <span class="badge priority--high">High</span>
+                        <span class="badge status--overdue">Overdue</span>
+                      </div>
+                    </div>
+                    <p class="task-desc">Check functional requirements, user stories, and edge cases.</p>
+                  </div>
+                  <div class="task-meta">
+                    <span>Category: Work</span>
+                    <span>Due: 2026-12-10</span>
+                  </div>
+                  <div class="task-actions">
+                    <label class="done-toggle" for="complete-task-3">
+                      <input type="checkbox" id="complete-task-3" name="completedTask3" />
+                      <span>Done</span>
+                    </label>
+                    <div class="task-buttons">
+                      <button type="button" class="btn btn-edit">Edit</button>
+                      <button type="button" class="btn btn-delete">Delete</button>
                     </div>
                   </div>
-                  <p>Verify semantic structure, responsive layout, and clean commit history.</p>
-                </div>
-                <div class="task-meta">
-                  <span>Category: Education</span>
-                  <span>Due: 2026-12-13</span>
-                </div>
-                <div class="task-actions">
-                  <label for="complete-task-4">
-                    <input type="checkbox" id="complete-task-4" name="completedTask4" checked />
-                    Done
-                  </label>
-                  <button type="button" class="btn btn-edit">Edit</button>
-                  <button type="button" class="btn-delete">Delete</button>
-                </div>
-              </article>
+                </article>
 
-              <article class="task-card">
-                <div>
-                  <div class="task-header">
-                    <h4 class="task-title">Organize Weekly Errands &amp; Supplies</h4>
-                    <div class="task-badges">
-                      <span class="badge priority--low">Low</span>
-                      <span class="badge status--todo">Pending</span>
+                <article class="task-card task-card--completed">
+                  <div class="task-body">
+                    <div class="task-header">
+                      <h4 class="task-title">Push Session 1 &amp; Session 2 HTML/CSS to GitHub</h4>
+                      <div class="task-badges">
+                        <span class="badge priority--medium">Medium</span>
+                        <span class="badge status--completed">Completed</span>
+                      </div>
+                    </div>
+                    <p class="task-desc">Verify semantic structure, responsive layout, and clean commit history.</p>
+                  </div>
+                  <div class="task-meta">
+                    <span>Category: Education</span>
+                    <span>Due: 2026-12-13</span>
+                  </div>
+                  <div class="task-actions">
+                    <label class="done-toggle" for="complete-task-4">
+                      <input type="checkbox" id="complete-task-4" name="completedTask4" checked />
+                      <span>Done</span>
+                    </label>
+                    <div class="task-buttons">
+                      <button type="button" class="btn btn-edit">Edit</button>
+                      <button type="button" class="btn btn-delete">Delete</button>
                     </div>
                   </div>
-                  <p>List personal errands and restock daily essentials for the week.</p>
-                </div>
-                <div class="task-meta">
-                  <span>Category: Personal</span>
-                  <span>Due: 2026-12-20</span>
-                </div>
-                <div class="task-actions">
-                  <label for="complete-task-5">
-                    <input type="checkbox" id="complete-task-5" name="completedTask5" />
-                    Done
-                  </label>
-                  <button type="button" class="btn btn-edit">Edit</button>
-                  <button type="button" class="btn btn-delete">Delete</button>
-                </div>
-              </article>
+                </article>
+
+                <article class="task-card">
+                  <div class="task-body">
+                    <div class="task-header">
+                      <h4 class="task-title">Organize Weekly Errands &amp; Supplies</h4>
+                      <div class="task-badges">
+                        <span class="badge priority--low">Low</span>
+                        <span class="badge status--todo">Pending</span>
+                      </div>
+                    </div>
+                    <p class="task-desc">List personal errands and restock daily essentials for the week.</p>
+                  </div>
+                  <div class="task-meta">
+                    <span>Category: Personal</span>
+                    <span>Due: 2026-12-20</span>
+                  </div>
+                  <div class="task-actions">
+                    <label class="done-toggle" for="complete-task-5">
+                      <input type="checkbox" id="complete-task-5" name="completedTask5" />
+                      <span>Done</span>
+                    </label>
+                    <div class="task-buttons">
+                      <button type="button" class="btn btn-edit">Edit</button>
+                      <button type="button" class="btn btn-delete">Delete</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- E. Task Categories -->
-    <section id="categories" class="section" aria-labelledby="categories-heading">
-      <div class="container">
-        <h2 id="categories-heading" class="section-title">Task Categories</h2>
+      <!-- E. Task Categories -->
+      <section id="categories" class="section area-categories" aria-labelledby="categories-heading">
+        <div class="container">
+          <h2 id="categories-heading" class="section-title">Task Categories</h2>
 
-        <div class="categories-grid">
-          <article class="category-card category-card--1">
-            <h3>Personal</h3>
-            <p>Daily activities and personal responsibilities.</p>
-          </article>
+          <div class="categories-grid">
+            <article class="category-card category-card--1">
+              <h3>Personal</h3>
+              <p>Daily activities and personal responsibilities.</p>
+            </article>
 
-          <article class="category-card category-card--2">
-            <h3>Education</h3>
-            <p>Assignments, studying, and academic activities.</p>
-          </article>
+            <article class="category-card category-card--2">
+              <h3>Education</h3>
+              <p>Assignments, studying, and academic activities.</p>
+            </article>
 
-          <article class="category-card category-card--3">
-            <h3>Work</h3>
-            <p>Professional tasks and work-related responsibilities.</p>
-          </article>
+            <article class="category-card category-card--3">
+              <h3>Work</h3>
+              <p>Professional tasks and work-related responsibilities.</p>
+            </article>
 
-          <article class="category-card category-card--4">
-            <h3>Health</h3>
-            <p>Exercise, fitness, and health-related activities.</p>
-          </article>
+            <article class="category-card category-card--4">
+              <h3>Health</h3>
+              <p>Exercise, fitness, and health-related activities.</p>
+            </article>
 
-          <article class="category-card category-card--5">
-            <h3>Other</h3>
-            <p>Activities that do not belong to the categories above.</p>
-          </article>
+            <article class="category-card category-card--5">
+              <h3>Other</h3>
+              <p>Activities that do not belong to the categories above.</p>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- About Section (Linked from Header Nav) -->
-    <section id="about" class="section" aria-labelledby="about-heading">
-      <div class="container">
-        <h2 id="about-heading" class="section-title">About TaskFlow</h2>
-        <p>
-          TaskFlow is a progressive Personal Task Manager built across HTML, CSS, and JavaScript bootcamp
-          sessions to organize daily priorities, track progress, and group tasks into clear categories.
-        </p>
-      </div>
-    </section>
-  </main>
+      <!-- About Section (Linked from Header Nav) -->
+      <section id="about" class="section area-about" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="about-card">
+            <h2 id="about-heading" class="section-title">About TaskFlow</h2>
+            <p>
+              TaskFlow is a progressive Personal Task Manager built across HTML, CSS, and JavaScript bootcamp
+              sessions to organize daily priorities, track progress, and group tasks into clear categories.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
 
-  <!-- G. Footer -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>TaskFlow</strong> &mdash; &copy; 2026 Dawit Terefe. All rights reserved.
-      </div>
+    <!-- G. Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <strong>TaskFlow</strong> &mdash; &copy; 2026 Dawit Terefe. All rights reserved.
+        </div>
 
-      <ul class="footer-links">
-        <li>Developer: Dawit Terefe</li>
-        <li><a href="mailto:dawit.terefe@example.com">dawit.terefe@example.com</a></li>
-      </ul>
-    </div>
-  </footer>
+        <ul class="footer-links">
+          <li>Developer: Dawit Terefe</li>
+          <li><a href="mailto:dawit.terefe@example.com">dawitterefe1219@gmail.com</a></li>
+        </ul>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>
